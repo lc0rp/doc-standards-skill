@@ -1,6 +1,9 @@
 ---
 name: doc-standards
-description: Documentation writing-quality standards — controlled language (ASD-STE100), Google/Microsoft style guide rules, ISO 24495 plain language, AI/agent readability (llms.txt, self-contained sections), and a machine-checkable lint gate. Use whenever writing or reviewing ANY documentation prose — README, API reference, tutorial, how-to, changelog, error message, code comment blocks, llms.txt — even if the user only says "write docs", "document this", "improve the README", "docs smell like AI", or "make the docs clearer". Structure/coverage questions (which doc types exist) belong to a Diátaxis-structure skill if one is installed; THIS skill governs how each sentence and section is written, and provides the lint gate to verify it.
+description: >-
+  Apply documentation writing standards when drafting, editing or reviewing READMEs, API docs, tutorials, how-to guides, reference pages, explanations, changelogs, error messages and code comments.
+  Check reader orientation, controlled language, terminology, house style, AI readability and links. Run the documentation linter.
+  Use a Diátaxis structure skill for coverage planning.
 metadata:
   type: reference
   sources: ASD-STE100 Issue 9 (2025-01), Google developer documentation style guide, Microsoft Writing Style Guide, ISO 24495-1:2023, llms.txt spec
@@ -12,6 +15,26 @@ Documentation written by an LLM has a smell: elegant-variation synonyms, subordi
 clauses, filler, hedging. The fix is not "write better" — it is adopting the constraints
 professional documentation systems already use. This skill stacks five criteria layers,
 from structure down to the word, and ends in a machine gate.
+
+## Reader orientation
+
+Write for someone with the expected prerequisites who encounters this subject for the first time.
+Prioritize accuracy, reader orientation, completeness, clarity, conciseness and style, in that order.
+Preserve the facts and qualifications that let the reader interpret what follows.
+
+Introduce the subject where the reader first needs it. Explain how unfamiliar parts relate.
+Establish which alternatives exist when comparing them. Give a procedure's purpose and expected outcome
+where the reader decides whether to follow it. Use only the guidance relevant to the passage.
+
+For example, opening with “The two flows differ in where the customer confirms the withdrawal”
+assumes the reader already knows the sandbox offers two flows. A first-time reader can follow this version:
+
+> The sandbox supports two withdrawal flows. In one, the customer confirms the withdrawal in the wallet.
+> In the other, the customer confirms it on a hosted page.
+
+“This section describes the following options” adds little. “The sandbox supports two withdrawal flows”
+establishes a fact. If a heading or nearby text already establishes that fact, go straight to the comparison.
+Do not add a preamble to every section.
 
 ## The five layers
 
@@ -27,7 +50,8 @@ from structure down to the word, and ends in a machine gate.
 
 ### 1. Structure first (delegate, don't duplicate)
 
-Classify the document before writing a word: **tutorial, how-to, reference, or
+For a README or start page that orients readers, combine a short introduction, examples and links as needed.
+For a single-purpose content page, choose **tutorial, how-to, reference, or
 explanation** (Diátaxis). Each has a different contract with the reader — a tutorial
 promises safe success, a reference promises completeness, a how-to promises a working
 result, an explanation promises understanding. Mixing them is the #1 structural defect.
@@ -76,7 +100,7 @@ the docs root.
 
 - If an AI-tell removal skill is installed (for example `stop-slop`), run its checklist
   on the final prose — it owns that layer; don't re-derive its rules here. Without one,
-  sweep for the classic tells: filler openers, "not X but Y" contrasts, adverb padding,
+  sweep for the classic tells: empty openers, "not X but Y" contrasts, adverb padding,
   pull-quote sentences, em-dash overuse. One precedence rule: where literary rhythm
   advice ("vary sentence length") conflicts with STE100 uniformity in *procedural*
   steps, STE100 wins inside numbered procedures; rhythm wins in explanations.
@@ -94,6 +118,15 @@ layer to Vale (stronger). To set Vale up for a project, read `references/vale-se
 The gate is advisory line-by-line but binding in aggregate: fix every error-level finding;
 use judgment on warnings (quoted text, proper nouns, and code samples are legitimate
 exceptions). Do not declare documentation done while the gate reports errors.
+
+### 6. Review orientation after the final edit
+
+Read the opening and changed transitions in order. For revisions, compare them with the original.
+Can a new reader identify what phrases like “the two flows”, “these services” or “the second option” refer to?
+Do they know why a list, table or set of steps matters? Check the heading and preceding text first.
+Restore missing introductions or move late explanations to first use. Split long sentences to retain meaning.
+For review-only work, report the gap and suggest wording without editing the source.
+Repeat affected checks after changes. The automated checks cannot assess reader orientation.
 
 ## Terminology table (do this once per project)
 
